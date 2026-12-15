@@ -12,12 +12,11 @@ Clone 후 **복제한 저장소 최상위 폴더를 프로젝트로 여세요.**
 
 `onCreate` 본문에는 `super.onCreate(savedInstanceState);`와 `setContentView(R.layout.activity_main);` 두 줄만 있습니다. 답안이나 완성 구현은 포함하지 않았습니다. 기본 파일은 Java 문법상 유효하지만, 문제를 풀기 전에는 XML 버튼/터치 기능이 완성되지 않았습니다.
 
+
+## 1번 시험: 제공 파일과 작성 위치
+
+화면 XML(`app/src/main/res/layout/activity_main.xml`)과 주황 공 XML(`app/src/main/res/drawable/ball.xml`)은 완성되어 있습니다. `fl1` 안에 80px×80px `iv1`이 이미 들어 있습니다. Java로 새 공을 만들거나 `addView`할 필요가 없습니다.
+
+수정할 파일은 `app/src/main/java/com/example/cogoball/MainActivity.java`입니다. MainActivity의 필드는 `onCreate` 위에, `findViewById`와 Thread 한 번 시작은 `setContentView` 다음에, `public void btclick(View v)`는 `onCreate`가 닫힌 다음과 MainActivity의 마지막 `}` 사이에 둡니다. `fl1`의 너비·높이는 시작 버튼을 눌렀을 때 확인하고, 기존 `iv1.setX/setY`로 공을 이동시킵니다. XML 버튼은 이미 `android:onClick="btclick"`으로 연결되어 있습니다. 시험지의 위치 표와 XML 전체를 먼저 보세요.
+
 Gradle 설정은 Code on the Go용 AGP 9.3.1 / Gradle 9.6.1 조합을 따릅니다. 이 프로젝트는 수업의 Java·XML 연습용입니다.
-
-## CoGo에서 R.layout이 빨갛거나 빌드가 실패할 때
-
-1. 작업 중인 답안은 먼저 복사해 둡니다. 이미 수정한 폴더를 초기화하거나 기존 답안을 덮어쓸 필요는 없습니다.
-2. 프로젝트의 package/namespace는 `com.example.cogoball`입니다. Java 맨 위의 package 줄은 유지하고, `import android.R;`이 추가돼 있으면 지웁니다. 이 경우 Android 시스템 R을 사용하게 되어 프로젝트의 `activity_main`을 못 찾습니다. 프로젝트 R은 직접 만들거나 import할 필요가 없습니다.
-3. 이 스타터는 `android.app.Activity`를 사용합니다. `androidx.appcompat.app.AppCompatActivity` import는 넣지 않습니다. 공은 android.widget.ImageView입니다. android.media.Image는 다른 타입입니다.
-4. 화면 파일은 `app/src/main/res/layout/activity_main.xml`, 이 시험의 ID는 `tvState, btStart, btSpeed, fl1, iv1`입니다. 다른 시험의 레이아웃·ID를 그대로 복사하지 않습니다.
-5. 저장 후 빌드합니다. 그래도 실패하면 맨 아래 요약 대신 빌드 로그의 첫 오류를 확인합니다. 리소스 오류와 Gradle 의존성 누락은 다른 원인입니다.
